@@ -25168,4 +25168,50 @@
 </ol>
 ]]></content>
   </entry>
+  <entry>
+    <title>网络性能测试方法</title>
+    <url>/2026/11/14/%E7%BD%91%E7%BB%9C%E6%80%A7%E8%83%BD%E6%B5%8B%E8%AF%95%E6%96%B9%E6%B3%95/</url>
+    <content><![CDATA[<p>最近下载东西速度特别慢，根本没有达到网络服务提供商宣称的带宽。于是研究一下网络性能测试的方法。</p>
+<h1 id="性能测试指标"><a href="#性能测试指标" class="headerlink" title="性能测试指标"></a>性能测试指标</h1><h2 id="带宽与吞吐量-Bandwidth-Throughput"><a href="#带宽与吞吐量-Bandwidth-Throughput" class="headerlink" title="带宽与吞吐量 (Bandwidth &amp; Throughput)"></a>带宽与吞吐量 (Bandwidth &amp; Throughput)</h2><p>这两个概念紧密相关但有所不同。带宽指网络链路的理论最大数据传输速率，可以理解为管道的“宽度”；而吞吐量是实际成功传输的数据量，受延迟、丢包等多种因素影响，通常小于或等于带宽。</p>
+<h2 id="时延-延迟-Latency-Delay"><a href="#时延-延迟-Latency-Delay" class="headerlink" title="时延&#x2F;延迟 (Latency &#x2F; Delay)"></a>时延&#x2F;延迟 (Latency &#x2F; Delay)</h2><p>指数据包从源端传送到目的端所需的时间。更常用的一个变体是往返时间 (RTT, Round-Trip Time)，即数据包一去一回的总时间。</p>
+<h2 id="抖动-Jitter"><a href="#抖动-Jitter" class="headerlink" title="抖动 (Jitter)"></a>抖动 (Jitter)</h2><p>指时延的变化量，即连续数据包之间延迟的差异。它反映了网络的稳定性。</p>
+<h2 id="丢包率-Packet-Loss-Rate"><a href="#丢包率-Packet-Loss-Rate" class="headerlink" title="丢包率 (Packet Loss Rate)"></a>丢包率 (Packet Loss Rate)</h2><p>指传输过程中丢失的数据包占总发送数据包的百分比。它直接反映了网络的可靠性。丢包会导致数据重传（增加延迟）或信息缺失（影响质量），对实时业务影响显著。</p>
+<h1 id="测试方法"><a href="#测试方法" class="headerlink" title="测试方法"></a>测试方法</h1><p>为了测试局域网真实吞吐量、服务器间带宽或排查网络故障，使用行业标准工具 iperf3 ，排除浏览器和公网波动干扰。</p>
+<h2 id="基本用法（需两台设备）"><a href="#基本用法（需两台设备）" class="headerlink" title="基本用法（需两台设备）"></a>基本用法（需两台设备）</h2><ul>
+<li>服务端（被连接的一方）运行：iperf3 -s</li>
+<li>客户端（发起测试的一方）运行：iperf3 -c &lt;服务端IP&gt;</li>
+</ul>
+<p>常用参数：</p>
+<ul>
+<li>-s,–server：iperf服务器模式，默认启动的监听端口为5201，eg：iperf -s</li>
+<li>-P, –parallel： 指定多线程个数，单线程可能跑不满高速网络，eg: iperf -c 192.168.12.168 -P 4</li>
+<li>-R, –reverse: 反向测试，由服务端向客户端发送数据	测试下行带宽</li>
+<li>-c,–client host：iperf客户端模式，host是server端地址，eg：iperf -c 192.168.12.168</li>
+<li>-i，–interval：指定每次报告之间的时间间隔，单位为秒，eg：iperf3 -c 192.168.12.168 -i 2</li>
+<li>-p，–port：指定服务器端监听的端口或客户端所连接的端口，默认是5001端口。</li>
+<li>-u，–udp：表示采用UDP协议发送报文，不带该参数表示采用TCP协议, eg: iperf -c 192.168.12.168 -P 4 -u -b 1G（可查看丢包和抖动）</li>
+<li>-b，–bandwidth [K|M|G]：指定UDP模式使用的带宽，单位bits&#x2F;sec，默认值是1 Mbit&#x2F;sec。</li>
+<li>-t，–time：指定数据传输的总时间，即在指定的时间内，重复发送指定长度的数据包。默认10秒, eg: iperf -c 192.168.12.168 -P 4 -t 30。</li>
+</ul>
+<h2 id="测试用例"><a href="#测试用例" class="headerlink" title="测试用例"></a>测试用例</h2><ul>
+<li>TCP 带宽测试</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line"># 测试上行带宽（客户端 -&gt; 服务端，默认方向）</span><br><span class="line">iperf3 -c &lt;server_ip&gt;</span><br><span class="line"></span><br><span class="line"># 测试下行带宽（服务端 -&gt; 客户端），使用 -R 参数</span><br><span class="line">iperf3 -c &lt;server_ip&gt; -R</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>UDP 带宽测试</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line"># 以 500Mbps 的速率发送 UDP 流，持续 30 秒</span><br><span class="line">iperf3 -c &lt;server_ip&gt; -u -b 500M -t 30</span><br></pre></td></tr></table></figure>
+
+<h1 id="参考链接"><a href="#参考链接" class="headerlink" title="参考链接"></a>参考链接</h1><ol>
+<li><a href="https://github.com/ar51an/iperf3-win-builds">iperf3-win-builds</a>,by ar51an.</li>
+<li><a href="https://zhuanlan.zhihu.com/p/314727150">iperf3使用方法详解</a>,by enp4s0.</li>
+</ol>
+]]></content>
+      <tags>
+        <tag>笔记本</tag>
+        <tag>常用工具</tag>
+        <tag>计算机网络</tag>
+      </tags>
+  </entry>
 </search>

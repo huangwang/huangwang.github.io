@@ -161,7 +161,7 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">554</span>
+          <span class="site-state-item-count">555</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
@@ -184,6 +184,93 @@
     </div>
 
     <div class="main-inner index posts-expand">
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://huangwang.github.io/2021/07/08/expressjs%E7%9A%84PayloadTooLargeError%E9%94%99%E8%AF%AF%E7%9A%84%E8%A7%A3%E5%86%B3%E5%8A%9E%E6%B3%95/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Jack Huang">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="Jack Huang's Blog">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | Jack Huang's Blog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/2021/07/08/expressjs%E7%9A%84PayloadTooLargeError%E9%94%99%E8%AF%AF%E7%9A%84%E8%A7%A3%E5%86%B3%E5%8A%9E%E6%B3%95/" class="post-title-link" itemprop="url">expressjs的PayloadTooLargeError错误的解决办法</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2021-07-08 21:59:30" itemprop="dateCreated datePublished" datetime="2021-07-08T21:59:30+08:00">2021-07-08</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2022-07-23 20:21:42" itemprop="dateModified" datetime="2022-07-23T20:21:42+08:00">2022-07-23</time>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <p>本文介绍Nodejs的Expressjs服务器出现PayloadTooLargeError错误的解决办法。</p>
+<h1 id="问题表现"><a href="#问题表现" class="headerlink" title="问题表现"></a>问题表现</h1><p>当使用HTTP Put方法携带大量数据时前端会触发超时错误。</p>
+<h1 id="问题分析"><a href="#问题分析" class="headerlink" title="问题分析"></a>问题分析</h1><p>在app.js中建立并使用应用级别的中间件函数，用于捕捉PayloadTooLargeError错误。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">app.use(function (req, res, next) &#123;</span><br><span class="line">  console.log(req)</span><br><span class="line">  next()</span><br><span class="line">&#125;)</span><br></pre></td></tr></table></figure>
+
+<h1 id="问题解决"><a href="#问题解决" class="headerlink" title="问题解决"></a>问题解决</h1><p>nodejs 做为服务器，在传输内容或者上传文件时，系统默认大小为100kb，这时，我们需要修改系统限制。我们在app.js中调用接口和对应方法中，加入对应参数即可：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">var bodyParser = require(&#x27;body-parser&#x27;);</span><br><span class="line">app.use(bodyParser.json(&#123;</span><br><span class="line">  limit: &#x27;50mb&#x27; //nodejs 做为服务器，在传输内容或者上传文件时，系统默认大小为100kb,改为50M</span><br><span class="line">&#125;));</span><br><span class="line">app.use(bodyParser.urlencoded(&#123;</span><br><span class="line">  limit: &#x27;50mb&#x27;, //nodejs 做为服务器，在传输内容或者上传文件时，系统默认大小为100kb,改为50M</span><br><span class="line">  extended: true</span><br><span class="line">&#125;)); </span><br></pre></td></tr></table></figure>
+
+<h1 id="参考链接"><a href="#参考链接" class="headerlink" title="参考链接"></a>参考链接</h1><ol>
+<li><a target="_blank" rel="noopener" href="https://blog.csdn.net/qq_41646249/article/details/105768377">nodejs 做为服务器：PayloadTooLargeError: request entity too large when trying to POST into SQL</a>, by IT博客技术分享. </li>
+<li><a target="_blank" rel="noopener" href="https://www.cnblogs.com/wbl001/p/12050751.html">【记录】form-data与x-www-form-urlencoded的区别</a>,by -天道酬勤-.</li>
+</ol>
+
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
 
     
 
@@ -965,100 +1052,6 @@
 <p>这样，flypath3d就安装好了，可以开始使用它了。</p>
 <h1 id="参考链接"><a href="#参考链接" class="headerlink" title="参考链接"></a>参考链接</h1><ol>
 <li><a target="_blank" rel="noopener" href="http://www.wbint.pl/flypath3d/">flypath3d</a>,by Witold Bużantowicz.</li>
-</ol>
-
-      
-    </div>
-
-    
-    
-    
-
-    <footer class="post-footer">
-        <div class="post-eof"></div>
-      
-    </footer>
-  </article>
-</div>
-
-
-
-
-    
-
-
-<div class="post-block">
-  
-  
-
-  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="https://huangwang.github.io/2021/05/11/MongoDB%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="Jack Huang">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="Jack Huang's Blog">
-      <meta itemprop="description" content="">
-    </span>
-
-    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content=" | Jack Huang's Blog">
-      <meta itemprop="description" content="">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          <a href="/2021/05/11/MongoDB%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" class="post-title-link" itemprop="url">MongoDB学习笔记</a>
-        </h2>
-
-        <div class="post-meta-container">
-          <div class="post-meta">
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar"></i>
-      </span>
-      <span class="post-meta-item-text">发表于</span>
-
-      <time title="创建时间：2021-05-11 08:01:59" itemprop="dateCreated datePublished" datetime="2021-05-11T08:01:59+08:00">2021-05-11</time>
-    </span>
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar-check"></i>
-      </span>
-      <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2023-02-11 11:10:01" itemprop="dateModified" datetime="2023-02-11T11:10:01+08:00">2023-02-11</time>
-    </span>
-
-  
-</div>
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-          <p>MongoDB是一种NoSQL类型数据库，与关系型数据库相比，它具有很强的灵活性，无需类似Sequelize这样的ORM库，即可直接访问。例如，使用nodejs访问MongoDB：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">const &#123; MongoClient &#125; = require(&quot;mongodb&quot;);</span><br><span class="line">const db= await MongoClient.connect(appConfig.mongoUri);</span><br><span class="line">var dbo = db.db(appConfig.mongodbName);</span><br><span class="line">var actions = await dbo.collection(&quot;actions&quot;).find(&#123;&quot;equipmentId&quot;:req.query.equipmentId&#125;, &#123;</span><br><span class="line">    &quot;limit&quot;:parseInt(req.query.limit) || 25,</span><br><span class="line">    &quot;skip&quot;:parseInt(req.query.offset)|| 0</span><br><span class="line">&#125;).toArray();</span><br><span class="line">db.close()</span><br></pre></td></tr></table></figure>
-
-<p>尽管MongoDB很灵活，但在设计其数据模型时，为了确保数据组织的一致性，应遵循一下原则:</p>
-<ul>
-<li>一个文档就是一个实体对象，应精心设计</li>
-<li>文档中包含的任何对象，都对应实体</li>
-</ul>
-<h1 id="分页查询及排序"><a href="#分页查询及排序" class="headerlink" title="分页查询及排序"></a>分页查询及排序</h1><p>请参考以下代码：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">var departments = await dbConnect.collection(&quot;departments&quot;).find(&#123;&#125;, &#123;</span><br><span class="line">            &quot;limit&quot;:parseInt(req.query.limit) || 25,</span><br><span class="line">            &quot;skip&quot;:parseInt(req.query.offset)|| 0</span><br><span class="line">        &#125;).sort(&#123;_id:-1&#125;).toArray();</span><br></pre></td></tr></table></figure>
-<h1 id="更新数组中某个对象的字段值"><a href="#更新数组中某个对象的字段值" class="headerlink" title="更新数组中某个对象的字段值"></a>更新数组中某个对象的字段值</h1><p>请参考<a target="_blank" rel="noopener" href="https://zackku.com/mongo-update-array/">MongoDB更新数组中某个对象的元素</a>。</p>
-<h1 id="参考链接"><a href="#参考链接" class="headerlink" title="参考链接"></a>参考链接</h1><ol>
-<li><a target="_blank" rel="noopener" href="https://docs.mongodb.com/manual/">The MongoDB 4.4 Manual</a>,by mongodb.</li>
-<li><a target="_blank" rel="noopener" href="https://sequelize.org/">Sequelize ORM</a>,by sequelize.</li>
-<li><a target="_blank" rel="noopener" href="https://www.cnblogs.com/capqueen/p/MongoDBPagination.html">MongoDB 分页查询的方法及性能</a>,by 笋干.</li>
-<li><a target="_blank" rel="noopener" href="https://testerhome.com/articles/23818">移动测试开发 Mongodb 的分页优化及索引使用</a>,by <a href="mailto:&#111;&#x70;&#101;&#x6e;&#116;&#101;&#115;&#116;&#45;&#x6f;&#112;&#x65;&#x72;&#x40;&#51;&#54;&#48;&#x2e;&#x63;&#x6e;">opentest-oper@360.cn</a>.</li>
-<li><a target="_blank" rel="noopener" href="https://zackku.com/mongo-update-array/">MongoDB更新数组中某个对象的元素</a>,by zackku.</li>
-<li><a target="_blank" rel="noopener" href="https://blog.csdn.net/yaomingyang/article/details/78696759">Mongodb数组操作$(update)、$占位符更新嵌套数组、嵌套文档集合</a>,by OceanSky6.</li>
 </ol>
 
       

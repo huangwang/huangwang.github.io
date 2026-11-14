@@ -161,7 +161,7 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">554</span>
+          <span class="site-state-item-count">555</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
@@ -184,6 +184,111 @@
     </div>
 
     <div class="main-inner index posts-expand">
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://huangwang.github.io/2026/11/14/%E7%BD%91%E7%BB%9C%E6%80%A7%E8%83%BD%E6%B5%8B%E8%AF%95%E6%96%B9%E6%B3%95/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Jack Huang">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="Jack Huang's Blog">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | Jack Huang's Blog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/2026/11/14/%E7%BD%91%E7%BB%9C%E6%80%A7%E8%83%BD%E6%B5%8B%E8%AF%95%E6%96%B9%E6%B3%95/" class="post-title-link" itemprop="url">网络性能测试方法</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+      
+
+      <time title="创建时间：2026-11-14 21:16:27 / 修改时间：21:36:44" itemprop="dateCreated datePublished" datetime="2026-11-14T21:16:27+08:00">2026-11-14</time>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <p>最近下载东西速度特别慢，根本没有达到网络服务提供商宣称的带宽。于是研究一下网络性能测试的方法。</p>
+<h1 id="性能测试指标"><a href="#性能测试指标" class="headerlink" title="性能测试指标"></a>性能测试指标</h1><h2 id="带宽与吞吐量-Bandwidth-Throughput"><a href="#带宽与吞吐量-Bandwidth-Throughput" class="headerlink" title="带宽与吞吐量 (Bandwidth &amp; Throughput)"></a>带宽与吞吐量 (Bandwidth &amp; Throughput)</h2><p>这两个概念紧密相关但有所不同。带宽指网络链路的理论最大数据传输速率，可以理解为管道的“宽度”；而吞吐量是实际成功传输的数据量，受延迟、丢包等多种因素影响，通常小于或等于带宽。</p>
+<h2 id="时延-延迟-Latency-Delay"><a href="#时延-延迟-Latency-Delay" class="headerlink" title="时延&#x2F;延迟 (Latency &#x2F; Delay)"></a>时延&#x2F;延迟 (Latency &#x2F; Delay)</h2><p>指数据包从源端传送到目的端所需的时间。更常用的一个变体是往返时间 (RTT, Round-Trip Time)，即数据包一去一回的总时间。</p>
+<h2 id="抖动-Jitter"><a href="#抖动-Jitter" class="headerlink" title="抖动 (Jitter)"></a>抖动 (Jitter)</h2><p>指时延的变化量，即连续数据包之间延迟的差异。它反映了网络的稳定性。</p>
+<h2 id="丢包率-Packet-Loss-Rate"><a href="#丢包率-Packet-Loss-Rate" class="headerlink" title="丢包率 (Packet Loss Rate)"></a>丢包率 (Packet Loss Rate)</h2><p>指传输过程中丢失的数据包占总发送数据包的百分比。它直接反映了网络的可靠性。丢包会导致数据重传（增加延迟）或信息缺失（影响质量），对实时业务影响显著。</p>
+<h1 id="测试方法"><a href="#测试方法" class="headerlink" title="测试方法"></a>测试方法</h1><p>为了测试局域网真实吞吐量、服务器间带宽或排查网络故障，使用行业标准工具 iperf3 ，排除浏览器和公网波动干扰。</p>
+<h2 id="基本用法（需两台设备）"><a href="#基本用法（需两台设备）" class="headerlink" title="基本用法（需两台设备）"></a>基本用法（需两台设备）</h2><ul>
+<li>服务端（被连接的一方）运行：iperf3 -s</li>
+<li>客户端（发起测试的一方）运行：iperf3 -c &lt;服务端IP&gt;</li>
+</ul>
+<p>常用参数：</p>
+<ul>
+<li>-s,–server：iperf服务器模式，默认启动的监听端口为5201，eg：iperf -s</li>
+<li>-P, –parallel： 指定多线程个数，单线程可能跑不满高速网络，eg: iperf -c 192.168.12.168 -P 4</li>
+<li>-R, –reverse: 反向测试，由服务端向客户端发送数据	测试下行带宽</li>
+<li>-c,–client host：iperf客户端模式，host是server端地址，eg：iperf -c 192.168.12.168</li>
+<li>-i，–interval：指定每次报告之间的时间间隔，单位为秒，eg：iperf3 -c 192.168.12.168 -i 2</li>
+<li>-p，–port：指定服务器端监听的端口或客户端所连接的端口，默认是5001端口。</li>
+<li>-u，–udp：表示采用UDP协议发送报文，不带该参数表示采用TCP协议, eg: iperf -c 192.168.12.168 -P 4 -u -b 1G（可查看丢包和抖动）</li>
+<li>-b，–bandwidth [K|M|G]：指定UDP模式使用的带宽，单位bits&#x2F;sec，默认值是1 Mbit&#x2F;sec。</li>
+<li>-t，–time：指定数据传输的总时间，即在指定的时间内，重复发送指定长度的数据包。默认10秒, eg: iperf -c 192.168.12.168 -P 4 -t 30。</li>
+</ul>
+<h2 id="测试用例"><a href="#测试用例" class="headerlink" title="测试用例"></a>测试用例</h2><ul>
+<li>TCP 带宽测试</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"># 测试上行带宽（客户端 -&gt; 服务端，默认方向）</span><br><span class="line">iperf3 -c &lt;server_ip&gt;</span><br><span class="line"></span><br><span class="line"># 测试下行带宽（服务端 -&gt; 客户端），使用 -R 参数</span><br><span class="line">iperf3 -c &lt;server_ip&gt; -R</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>UDP 带宽测试</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"># 以 500Mbps 的速率发送 UDP 流，持续 30 秒</span><br><span class="line">iperf3 -c &lt;server_ip&gt; -u -b 500M -t 30</span><br></pre></td></tr></table></figure>
+
+<h1 id="参考链接"><a href="#参考链接" class="headerlink" title="参考链接"></a>参考链接</h1><ol>
+<li><a target="_blank" rel="noopener" href="https://github.com/ar51an/iperf3-win-builds">iperf3-win-builds</a>,by ar51an.</li>
+<li><a target="_blank" rel="noopener" href="https://zhuanlan.zhihu.com/p/314727150">iperf3使用方法详解</a>,by enp4s0.</li>
+</ol>
+
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
 
     
 
@@ -1322,99 +1427,6 @@
 <h2 id="访问者-树遍历器-Visitor-Tree-Walker"><a href="#访问者-树遍历器-Visitor-Tree-Walker" class="headerlink" title="访问者 &#x2F; 树遍历器 (Visitor &#x2F; Tree Walker)"></a>访问者 &#x2F; 树遍历器 (Visitor &#x2F; Tree Walker)</h2><p>将树遍历与操作解耦，通过分发到类型特定的回调——使新操作无需修改树结构。</p>
 <h1 id="参考链接"><a href="#参考链接" class="headerlink" title="参考链接"></a>参考链接</h1><ol>
 <li><a target="_blank" rel="noopener" href="https://totoro-jam.github.io/battle-tested-patterns/zh/">Battle-Tested Patterns</a>,by totoro-jam.</li>
-</ol>
-
-      
-    </div>
-
-    
-    
-    
-
-    <footer class="post-footer">
-        <div class="post-eof"></div>
-      
-    </footer>
-  </article>
-</div>
-
-
-
-
-    
-
-
-<div class="post-block">
-  
-  
-
-  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="https://huangwang.github.io/2026/06/17/Pytest%E8%BF%9B%E8%A1%8C%E5%8D%95%E5%85%83%E6%B5%8B%E8%AF%95%E7%9A%84%E6%96%B9%E6%B3%95/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="Jack Huang">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="Jack Huang's Blog">
-      <meta itemprop="description" content="">
-    </span>
-
-    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content=" | Jack Huang's Blog">
-      <meta itemprop="description" content="">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          <a href="/2026/06/17/Pytest%E8%BF%9B%E8%A1%8C%E5%8D%95%E5%85%83%E6%B5%8B%E8%AF%95%E7%9A%84%E6%96%B9%E6%B3%95/" class="post-title-link" itemprop="url">Pytest进行单元测试的方法</a>
-        </h2>
-
-        <div class="post-meta-container">
-          <div class="post-meta">
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar"></i>
-      </span>
-      <span class="post-meta-item-text">发表于</span>
-      
-
-      <time title="创建时间：2026-06-17 22:38:12 / 修改时间：22:43:59" itemprop="dateCreated datePublished" datetime="2026-06-17T22:38:12+08:00">2026-06-17</time>
-    </span>
-
-  
-</div>
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-          <p>Pytest 是一个功能强大且易于使用的 Python 测试框架，广泛用于单元测试和调试代码。它支持简单的断言语法、丰富的插件生态系统以及灵活的测试用例管理，非常适合调试和提高代码质量。</p>
-<h1 id="安装与环境配置"><a href="#安装与环境配置" class="headerlink" title="安装与环境配置"></a>安装与环境配置</h1><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"># 使用 pip 安装</span><br><span class="line">pip install pytest</span><br><span class="line"></span><br><span class="line"># 验证安装</span><br><span class="line">pytest --version</span><br></pre></td></tr></table></figure>
-
-<h1 id="编写测试用例"><a href="#编写测试用例" class="headerlink" title="编写测试用例"></a>编写测试用例</h1><p>Pytest 遵循约定优于配置的原则，测试文件和函数需遵循以下命名规则：</p>
-<ul>
-<li><p>测试文件以 test_ 开头或 _test 结尾，例如 test_example.py。</p>
-</li>
-<li><p>测试函数以 test_ 开头，例如 def test_add():。</p>
-</li>
-<li><p>测试类以 Test 开头，且不包含 <strong>init</strong> 方法。</p>
-</li>
-</ul>
-<p>示例代码：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"># 被测试函数</span><br><span class="line">def add(a, b):</span><br><span class="line">   return a + b</span><br><span class="line"># 测试用例</span><br><span class="line">def test_add_positive_numbers():</span><br><span class="line">   assert add(2, 3) == 5</span><br><span class="line">def test_add_negative_numbers():</span><br><span class="line">   assert add(-1, -1) == -2</span><br></pre></td></tr></table></figure>
-
-<h1 id="执行测试与调试"><a href="#执行测试与调试" class="headerlink" title="执行测试与调试"></a>执行测试与调试</h1><p>运行测试时，可以通过命令行指定文件、目录或关键字：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"># 运行当前目录下的所有测试</span><br><span class="line">pytest</span><br><span class="line"># 运行指定文件的测试</span><br><span class="line">pytest test_example.py</span><br><span class="line"># 运行包含特定关键字的测试</span><br><span class="line">pytest -k &quot;add&quot;</span><br></pre></td></tr></table></figure>
-
-<h1 id="断言与错误报告"><a href="#断言与错误报告" class="headerlink" title="断言与错误报告"></a>断言与错误报告</h1><p>Pytest 支持直接使用 Python 的 assert 语句，并在断言失败时提供详细的上下文信息。例如：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">def test_example():</span><br><span class="line">    assert 2 + 2 == 5 # 输出详细的断言失败信息</span><br></pre></td></tr></table></figure>
-
-<h1 id="参考链接"><a href="#参考链接" class="headerlink" title="参考链接"></a>参考链接</h1><ol>
-<li><a href="%E5%8D%81%E5%88%86%E9%92%9F%E5%B8%A6%E4%BD%A0%E7%9C%8B%E6%87%82%E2%80%94%E2%80%94Python%E6%B5%8B%E8%AF%95%E6%A1%86%E6%9E%B6%E4%B9%8Bpytest%E6%9C%80%E5%85%A8%E8%AE%B2">十分钟带你看懂——Python测试框架之pytest最全讲</a>,by 程序员月下.</li>
 </ol>
 
       

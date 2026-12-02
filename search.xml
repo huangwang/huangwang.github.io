@@ -25214,4 +25214,41 @@
         <tag>计算机网络</tag>
       </tags>
   </entry>
+  <entry>
+    <title>修改PE文件注入DLL的方法</title>
+    <url>/2026/12/02/%E4%BF%AE%E6%94%B9PE%E6%96%87%E4%BB%B6%E6%B3%A8%E5%85%A5DLL%E7%9A%84%E6%96%B9%E6%B3%95/</url>
+    <content><![CDATA[<p>最近一款常用的绿色软件升级后居然要求注册码，这让我很烦恼。本来该绿色软件就是对国外软件的汉化，那么它是如何加上注册机制的呢？值得研究一下。</p>
+<h1 id="相关工具"><a href="#相关工具" class="headerlink" title="相关工具"></a>相关工具</h1><ul>
+<li>CFF Explorer——PE文件查看修改软件</li>
+<li>x64dbg</li>
+</ul>
+<h1 id="分析过程"><a href="#分析过程" class="headerlink" title="分析过程"></a>分析过程</h1><p>具体分析过程如下：</p>
+<ul>
+<li><p>通过使用工具CFF Explorer对比升级前后绿色软件可执行程序的差异，初步定位升级后的绿色软件可执行程序添加的一个DLL很可疑。</p>
+</li>
+<li><p>然后使用x64dbg调试运行该绿色软件可执行程序，通过单步运行确认，确实在该DLL中存在运行注册机制的代码。</p>
+</li>
+<li><p>通过使用工具CFF Explorer删除该DLL依赖后，绕过注册机制，完美运行。有点侥幸，不知绿色软件可执行程序为何没有报错。</p>
+</li>
+</ul>
+<h1 id="具体原理"><a href="#具体原理" class="headerlink" title="具体原理"></a>具体原理</h1><p>给一个现成的 .exe 添加 DLL 依赖并执行其中函数，核心思路分静态修改和动态注入两种。前者直接改动磁盘上的 .exe 文件，让系统加载器在启动时自动完成依赖；后者则在程序运行时，强制将 DLL “塞进”目标进程并调用函数。</p>
+<h2 id="静态修改"><a href="#静态修改" class="headerlink" title="静态修改"></a>静态修改</h2><p>静态修改方法即是通过编辑 PE 文件的导入表（Import Table），让 Windows 加载器认为这个 EXE 天生就依赖你的 DLL。这可以通过 CFF Explorer 工具实现。</p>
+<p>仅仅添加导入表，并不会让 EXE 自动去调用这个函数。它只是建立了一个“依赖关系”，系统会在启动时加载你的 DLL，并填充好函数地址（IAT）。要真正执行，你必须在 EXE 的代码中（通常通过反汇编工具如 x64dbg）找到一处合适的空余空间（代码洞），写入一条 call 指令，跳转到你刚导入的函数地址。</p>
+<h2 id="动态注入（运行时强制加载并调用）"><a href="#动态注入（运行时强制加载并调用）" class="headerlink" title="动态注入（运行时强制加载并调用）"></a>动态注入（运行时强制加载并调用）</h2><p>如果你不想或无法修改磁盘文件，可以在目标进程运行时，用代码（或工具）将 DLL 注入进去，并远程调用其函数。这通常通过 CreateRemoteThread 和 LoadLibrary 实现。</p>
+<p>核心流程（编写一个 Injector 程序）：</p>
+<ol>
+<li>打开目标进程：OpenProcess 获取目标 EXE 的句柄。</li>
+<li>写入 DLL 路径：在目标进程的内存中 VirtualAllocEx 分配空间，并用 WriteProcessMemory 把你的 DLL 完整路径写进去。</li>
+<li>加载 DLL：CreateRemoteThread 在目标进程中创建一个远程线程，让它执行 LoadLibraryA（或 LoadLibraryW），参数就是你刚写入的 DLL 路径。这样 DLL 就被强制加载进目标进程了。</li>
+<li>调用导出函数：DLL 加载后，你还需要获取其导出函数在目标进程中的实际地址。方法通常是：先在本进程用 GetProcAddress 拿到函数地址，再结合目标进程中 DLL 的加载基址进行换算。最后，再次通过 CreateRemoteThread，让远程线程执行这个函数地址，就完成了对 DLL 函数的远程调用。</li>
+</ol>
+<h1 id="参考链接"><a href="#参考链接" class="headerlink" title="参考链接"></a>参考链接</h1><ol>
+<li><a href="https://www.52pojie.cn/thread-1977753-1-4.html">修改PE导入表注入DLL——实例图文教程——让你看的明明白白</a>,by darkf.</li>
+</ol>
+]]></content>
+      <tags>
+        <tag>笔记本</tag>
+        <tag>计算机安全</tag>
+      </tags>
+  </entry>
 </search>

@@ -28,7 +28,7 @@
 <meta property="og:description" content="LLM 是生产力的放大器，我们必须拥抱它。但是我们不能仅仅停留在简单使用上，还需要了解其原理，这样才能知其然，更知其所以然。 思维链 (Cot) 技术 思维链（Chain-of-Thought, CoT）是一种通过引导大型语言模型生成中间推理步骤来提升复杂任务表现的提示方法。其核心思想是在少样本学习（few-shot learning）中，通过展示从输入到输出的完整推理路径，而非仅提供最终答案，从">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-10-24T13:09:29.000Z">
-<meta property="article:modified_time" content="2026-10-24T14:26:28.831Z">
+<meta property="article:modified_time" content="2026-12-03T14:04:06.848Z">
 <meta property="article:author" content="Jack Huang">
 <meta property="article:tag" content="Blog">
 <meta name="twitter:card" content="summary">
@@ -153,7 +153,7 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E6%80%9D%E7%BB%B4%E9%93%BE-Cot-%E6%8A%80%E6%9C%AF"><span class="nav-number">1.</span> <span class="nav-text">思维链 (Cot) 技术</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E6%B7%B7%E5%90%88%E4%B8%93%E5%AE%B6%E6%A8%A1%E5%9E%8B%EF%BC%88MoE%EF%BC%89%E6%8A%80%E6%9C%AF"><span class="nav-number">2.</span> <span class="nav-text">混合专家模型（MoE）技术</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E6%A8%A1%E5%9E%8B%E8%92%B8%E9%A6%8F%E6%8A%80%E6%9C%AF"><span class="nav-number">3.</span> <span class="nav-text">模型蒸馏技术</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#DeepSeek%E6%8A%80%E6%9C%AF%E8%B7%9F%E8%B8%AA"><span class="nav-number">4.</span> <span class="nav-text">DeepSeek技术跟踪</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%8F%82%E8%80%83%E9%93%BE%E6%8E%A5"><span class="nav-number">5.</span> <span class="nav-text">参考链接</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E6%80%9D%E7%BB%B4%E9%93%BE-Cot-%E6%8A%80%E6%9C%AF"><span class="nav-number">1.</span> <span class="nav-text">思维链 (Cot) 技术</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E6%B7%B7%E5%90%88%E4%B8%93%E5%AE%B6%E6%A8%A1%E5%9E%8B%EF%BC%88MoE%EF%BC%89%E6%8A%80%E6%9C%AF"><span class="nav-number">2.</span> <span class="nav-text">混合专家模型（MoE）技术</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E6%A8%A1%E5%9E%8B%E8%92%B8%E9%A6%8F%E6%8A%80%E6%9C%AF"><span class="nav-number">3.</span> <span class="nav-text">模型蒸馏技术</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#DeepSeek%E6%8A%80%E6%9C%AF%E8%B7%9F%E8%B8%AA"><span class="nav-number">4.</span> <span class="nav-text">DeepSeek技术跟踪</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%BC%80%E6%BA%90-LLM-%E7%9A%84%E6%9E%B6%E6%9E%84%E6%A0%87%E5%87%86"><span class="nav-number">5.</span> <span class="nav-text">开源 LLM 的架构标准</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%8F%82%E8%80%83%E9%93%BE%E6%8E%A5"><span class="nav-number">6.</span> <span class="nav-text">参考链接</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -227,9 +227,15 @@
         <i class="far fa-calendar"></i>
       </span>
       <span class="post-meta-item-text">发表于</span>
-      
 
-      <time title="创建时间：2026-10-24 21:09:29 / 修改时间：22:26:28" itemprop="dateCreated datePublished" datetime="2026-10-24T21:09:29+08:00">2026-10-24</time>
+      <time title="创建时间：2026-10-24 21:09:29" itemprop="dateCreated datePublished" datetime="2026-10-24T21:09:29+08:00">2026-10-24</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-03 22:04:06" itemprop="dateModified" datetime="2026-12-03T22:04:06+08:00">2026-12-03</time>
     </span>
 
   
@@ -262,6 +268,8 @@
 <p>请参考：</p>
 <ul>
 <li><a target="_blank" rel="noopener" href="https://forceinjection.github.io/">AI-fundamentals Public</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.redhat.com/zh-cn/topics/ai/mixture-of-experts">什么是混合专家模型（MoE）？</a></li>
+<li><a target="_blank" rel="noopener" href="https://forceinjection.github.io/06_llm_theory_and_fundamentals/llm_basic_concepts/moe/mixture_of_experts_moe_visual_guide.zh-CN.html">混合专家系统（MoE）图解指南</a></li>
 </ul>
 <h1 id="模型蒸馏技术"><a href="#模型蒸馏技术" class="headerlink" title="模型蒸馏技术"></a>模型蒸馏技术</h1><blockquote>
 <p>模型蒸馏（Knowledge Distillation）总的来说是一种将大型复杂模型（教师模型，teacher model）的知识迁移到小型高效模型（学生模型，student model）的技术。其核心目标是在保持模型整体性能的同时，显著降低模型的计算复杂度和存储需求，使其更适合在资源受限的环境中部署。</p>
@@ -274,11 +282,47 @@
 <ul>
 <li><a target="_blank" rel="noopener" href="https://zhuanlan.zhihu.com/p/20739054077">深入浅出完整解析DeepSeek系列核心基础知识</a></li>
 </ul>
+<h1 id="开源-LLM-的架构标准"><a href="#开源-LLM-的架构标准" class="headerlink" title="开源 LLM 的架构标准"></a>开源 LLM 的架构标准</h1><blockquote>
+<p>LLaMA 1 不仅改变了数据策略，还重新定义了开源 LLM 的架构标准。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>LLaMA 的改动</th>
+<th>取代的旧方案</th>
+<th>收益</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Pre-LN → RMSNorm</td>
+<td>LayerNorm</td>
+<td>相同效果，每次归一化省一次归约</td>
+</tr>
+<tr>
+<td>GELU → SwiGLU</td>
+<td>GELU</td>
+<td>门控机制，更好的训练收敛</td>
+</tr>
+<tr>
+<td>Sinusoidal → RoPE</td>
+<td>绝对位置编码</td>
+<td>相对位置 + 上下文外推能力</td>
+</tr>
+<tr>
+<td>移除 bias 项</td>
+<td>W_Q&#x2F;W_K&#x2F;W_V 中的 bias</td>
+<td>简化模型，精度无明显损失</td>
+</tr>
+</tbody></table>
 <h1 id="参考链接"><a href="#参考链接" class="headerlink" title="参考链接"></a>参考链接</h1><ol>
 <li><a target="_blank" rel="noopener" href="https://www.zhihu.com/tardis/zm/art/629087587?source_id=1003">大模型思维链（Chain-of-Thought）技术原理</a>,by 绝密伏击.</li>
 <li><a target="_blank" rel="noopener" href="https://zhuanlan.zhihu.com/p/20739054077">深入浅出完整解析DeepSeek系列核心基础知识</a>,by Rocky Ding.</li>
 <li><a target="_blank" rel="noopener" href="https://forceinjection.github.io/">AI-fundamentals Public</a>,by ForceInjection.</li>
 <li><a target="_blank" rel="noopener" href="https://guangzhengli.com/notes/llm-cache">大模型 LLM 缓存机制：从原理到工程实践</a>,by guangzhengli.</li>
+<li><a target="_blank" rel="noopener" href="https://zhuanlan.zhihu.com/p/1894050124801483977">大模型基础10–RMSNorm-&gt;高效Norm</a>,by stivensss.</li>
+<li><a target="_blank" rel="noopener" href="https://zhuanlan.zhihu.com/p/650237644?ref=edony.ink">大模型基础｜激活函数｜从ReLU 到SwiGLU</a>,by 养生的控制人.</li>
+<li><a target="_blank" rel="noopener" href="https://zhuanlan.zhihu.com/p/647109286">十分钟读懂旋转编码（RoPE）</a>,by 绝密伏击.</li>
+<li><a target="_blank" rel="noopener" href="https://zhuanlan.zhihu.com/p/25241219397">上下文长度扩展：从RoPE到YARN</a>,by barely.</li>
 </ol>
 
     </div>

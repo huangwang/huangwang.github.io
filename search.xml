@@ -25148,6 +25148,8 @@
 <p>请参考：</p>
 <ul>
 <li><a href="https://forceinjection.github.io/">AI-fundamentals Public</a></li>
+<li><a href="https://www.redhat.com/zh-cn/topics/ai/mixture-of-experts">什么是混合专家模型（MoE）？</a></li>
+<li><a href="https://forceinjection.github.io/06_llm_theory_and_fundamentals/llm_basic_concepts/moe/mixture_of_experts_moe_visual_guide.zh-CN.html">混合专家系统（MoE）图解指南</a></li>
 </ul>
 <h1 id="模型蒸馏技术"><a href="#模型蒸馏技术" class="headerlink" title="模型蒸馏技术"></a>模型蒸馏技术</h1><blockquote>
 <p>模型蒸馏（Knowledge Distillation）总的来说是一种将大型复杂模型（教师模型，teacher model）的知识迁移到小型高效模型（学生模型，student model）的技术。其核心目标是在保持模型整体性能的同时，显著降低模型的计算复杂度和存储需求，使其更适合在资源受限的环境中部署。</p>
@@ -25160,11 +25162,47 @@
 <ul>
 <li><a href="https://zhuanlan.zhihu.com/p/20739054077">深入浅出完整解析DeepSeek系列核心基础知识</a></li>
 </ul>
+<h1 id="开源-LLM-的架构标准"><a href="#开源-LLM-的架构标准" class="headerlink" title="开源 LLM 的架构标准"></a>开源 LLM 的架构标准</h1><blockquote>
+<p>LLaMA 1 不仅改变了数据策略，还重新定义了开源 LLM 的架构标准。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>LLaMA 的改动</th>
+<th>取代的旧方案</th>
+<th>收益</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Pre-LN → RMSNorm</td>
+<td>LayerNorm</td>
+<td>相同效果，每次归一化省一次归约</td>
+</tr>
+<tr>
+<td>GELU → SwiGLU</td>
+<td>GELU</td>
+<td>门控机制，更好的训练收敛</td>
+</tr>
+<tr>
+<td>Sinusoidal → RoPE</td>
+<td>绝对位置编码</td>
+<td>相对位置 + 上下文外推能力</td>
+</tr>
+<tr>
+<td>移除 bias 项</td>
+<td>W_Q&#x2F;W_K&#x2F;W_V 中的 bias</td>
+<td>简化模型，精度无明显损失</td>
+</tr>
+</tbody></table>
 <h1 id="参考链接"><a href="#参考链接" class="headerlink" title="参考链接"></a>参考链接</h1><ol>
 <li><a href="https://www.zhihu.com/tardis/zm/art/629087587?source_id=1003">大模型思维链（Chain-of-Thought）技术原理</a>,by 绝密伏击.</li>
 <li><a href="https://zhuanlan.zhihu.com/p/20739054077">深入浅出完整解析DeepSeek系列核心基础知识</a>,by Rocky Ding.</li>
 <li><a href="https://forceinjection.github.io/">AI-fundamentals Public</a>,by ForceInjection.</li>
 <li><a href="https://guangzhengli.com/notes/llm-cache">大模型 LLM 缓存机制：从原理到工程实践</a>,by guangzhengli.</li>
+<li><a href="https://zhuanlan.zhihu.com/p/1894050124801483977">大模型基础10–RMSNorm-&gt;高效Norm</a>,by stivensss.</li>
+<li><a href="https://zhuanlan.zhihu.com/p/650237644?ref=edony.ink">大模型基础｜激活函数｜从ReLU 到SwiGLU</a>,by 养生的控制人.</li>
+<li><a href="https://zhuanlan.zhihu.com/p/647109286">十分钟读懂旋转编码（RoPE）</a>,by 绝密伏击.</li>
+<li><a href="https://zhuanlan.zhihu.com/p/25241219397">上下文长度扩展：从RoPE到YARN</a>,by barely.</li>
 </ol>
 ]]></content>
   </entry>

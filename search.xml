@@ -13498,7 +13498,7 @@
   <entry>
     <title>Windows程序反调试技术笔记</title>
     <url>/2023/07/27/Windows%E7%A8%8B%E5%BA%8F%E5%8F%8D%E8%B0%83%E8%AF%95%E6%8A%80%E6%9C%AF%E7%AC%94%E8%AE%B0/</url>
-    <content><![CDATA[<p>最近在使用IDA和X64dgb调试Windows可执行程序时，老是失败，严重怀疑其使用了反调试技术。因此学习一下Windows程序反调试技术，以期望能解决Windows可执行程序动态调试失败的问题。</p>
+    <content><![CDATA[<p>最近在使用IDA和X64dbg调试Windows可执行程序时，老是失败，严重怀疑其使用了反调试技术。因此学习一下Windows程序反调试技术，以期望能解决Windows可执行程序动态调试失败的问题。</p>
 <h1 id="静态反调试技术"><a href="#静态反调试技术" class="headerlink" title="静态反调试技术"></a>静态反调试技术</h1><h2 id="进程状态检测"><a href="#进程状态检测" class="headerlink" title="进程状态检测"></a>进程状态检测</h2><h2 id="调试环境检测"><a href="#调试环境检测" class="headerlink" title="调试环境检测"></a>调试环境检测</h2><h1 id="动态反调试技术"><a href="#动态反调试技术" class="headerlink" title="动态反调试技术"></a>动态反调试技术</h1><h2 id="时钟检测"><a href="#时钟检测" class="headerlink" title="时钟检测"></a>时钟检测</h2><h2 id="异常处理"><a href="#异常处理" class="headerlink" title="异常处理"></a>异常处理</h2><h2 id="0XCC探测"><a href="#0XCC探测" class="headerlink" title="0XCC探测"></a>0XCC探测</h2><h2 id="硬件断点检测"><a href="#硬件断点检测" class="headerlink" title="硬件断点检测"></a>硬件断点检测</h2><h2 id="自调试"><a href="#自调试" class="headerlink" title="自调试"></a>自调试</h2><h2 id="单步检测"><a href="#单步检测" class="headerlink" title="单步检测"></a>单步检测</h2><h1 id="参考链接"><a href="#参考链接" class="headerlink" title="参考链接"></a>参考链接</h1><ol>
 <li><a href="http://blog.topsec.com.cn/windows%E4%B8%8B%E5%8F%8D%EF%BC%88%E5%8F%8D%EF%BC%89%E8%B0%83%E8%AF%95%E6%8A%80%E6%9C%AF%E6%B1%87%E6%80%BB/">Windows下反（反）调试技术汇总</a>,by topsec.</li>
 </ol>
@@ -25295,19 +25295,83 @@
     <content><![CDATA[<blockquote>
 <p>大模型本身只会生成 token，真正能够端到端完成复杂任务的是围绕模型搭建起来的 Agent 系统：它需要有自己的认知回路、可靠的上下文与记忆管理、标准化的工具接口，以及稳定的运行基础设施。</p>
 </blockquote>
-<h1 id="参考链接"><a href="#参考链接" class="headerlink" title="参考链接"></a>参考链接</h1><ol>
+<h1 id="上下文工程-Context-Engineering"><a href="#上下文工程-Context-Engineering" class="headerlink" title="上下文工程 (Context Engineering)"></a>上下文工程 (Context Engineering)</h1><blockquote>
+<p>上下文窗口是 Agent 的「工作记忆」，也是成本与性能的最大变量。哪些东西应该装进去、哪些应该压缩或丢弃、如何和检索系统携手，就是上下文工程要回答的问题。</p>
+</blockquote>
+<p>学习参考：</p>
+<ul>
+<li><a href="https://forceinjection.github.io/08_agentic_system/context/claude-code-context-compression.html">Claude Code 上下文压缩机制深度解析</a></li>
+</ul>
+<h1 id="记忆系统-Memory-Systems"><a href="#记忆系统-Memory-Systems" class="headerlink" title="记忆系统 (Memory Systems)"></a>记忆系统 (Memory Systems)</h1><blockquote>
+<p>纯依赖上下文窗口的 Agent 在跳出当前会话后就「失忆」了，个性化与长期协作无从谈起。</p>
+</blockquote>
+<p>在设计 AI 记忆系统时，人类记忆系统提供了宝贵的设计灵感和架构参考。</p>
+<ul>
+<li><p>感觉记忆（Sensory Memory）：瞬时存储感官输入信息，容量约 12-20 项，衰减时间 250ms-4 秒。在 AI 系统中对应输入预处理层，负责原始数据的初步编码和噪声过滤，采用滑动窗口机制处理连续输入流。</p>
+</li>
+<li><p>短期记忆（Short-term Memory）：有限容量的工作缓存（Miller’s 7±2 法则），持续时间 15-30 秒，通过复述可延长至 2 分钟。AI 实现中对应 Transformer 的上下文窗口（通常 2K-128K tokens），采用注意力机制实现信息的选择性保持和遗忘。</p>
+</li>
+<li><p>长期记忆（Long-term Memory）：理论上无限容量的永久存储，信息通过巩固过程从短期记忆转移而来。AI 系统中对应外部记忆库（向量数据库、知识图谱），采用分层索引和语义检索实现高效访问。</p>
+</li>
+</ul>
+<p>理解 Agent 记忆，需要区分三个维度：</p>
+<ul>
+<li>会话内记忆（Within-Session Memory）：当前上下文窗口中的对话历史。这是 LLM 天然支持的维度，但受限于上下文窗口大小。当对话超过窗口容量，早期信息被截断或需要压缩。</li>
+<li>跨会话记忆（Cross-Session Memory）：在多次独立 session 之间持久化的知识。用户偏好、环境事实、项目约定 —— 这些信息的价值远超单次对话的生命周期。</li>
+<li>工作记忆（Working Memory）：上下文压缩后保留的结构化摘要。它不是原始对话历史，而是经过提炼的、面向”接手者”的交接文档。</li>
+</ul>
+<p>学习参考：</p>
+<ul>
+<li><a href="https://forceinjection.github.io/08_agentic_system/memory/research/theory/llm-agent-memory-survey.html">大模型 Agent 记忆系统：理论基础与交互机制</a></li>
+<li><a href="https://forceinjection.github.io/08_agentic_system/memory/research/theory/memory-systems-are-dead.html">记忆系统已死，而记忆管理永存</a></li>
+</ul>
+<h1 id="工具与互操作性-Tools-MCP"><a href="#工具与互操作性-Tools-MCP" class="headerlink" title="工具与互操作性 (Tools &amp; MCP)"></a>工具与互操作性 (Tools &amp; MCP)</h1><blockquote>
+<p>Agent 的能力边界很大程度上由它能调用哪些工具决定。以 MCP 为代表的跨平台协议、以 Claude Skills 为代表的工具封装规范，正在把分散的集成方式统一成可互操作的标准。</p>
+</blockquote>
+<h1 id="基础设施-Agent-Infrastructure"><a href="#基础设施-Agent-Infrastructure" class="headerlink" title="基础设施 (Agent Infrastructure)"></a>基础设施 (Agent Infrastructure)</h1><h1 id="参考链接"><a href="#参考链接" class="headerlink" title="参考链接"></a>参考链接</h1><ol>
 <li><a href="https://forceinjection.github.io/08_agentic_system/agent_design/deep-dives/01_react-agent.html">Cursor IDE ReAct Agent 技术架构深度分析</a>,by forceinjection.</li>
 <li><a href="https://forceinjection.github.io/08_agentic_system/agent_design/deep-dives/06_open-code-review-deep-dive.html">确定性工程驯服不确定的 Agent：OpenCodeReview 三阶段架构深度解析</a>,by forceinjection.</li>
 <li><a href="https://forceinjection.github.io/08_agentic_system/concepts/jev-seven-charts.html">Agent 的每一步，都需要大模型吗？七张图看懂刚爆火的决策模型 Jev</a>,by forceinjection.</li>
 <li><a href="https://forceinjection.github.io/08_agentic_system/multi_agent/02_part1_multi_agent_ai_fundamentals.html">多智能体AI系统基础：理论与框架</a>,by forceinjection.</li>
 <li><a href="https://forceinjection.github.io/08_agentic_system/agent_design/deep-dives/02_all-agentic-architectures-deep-dive.html">All Agentic Architectures 深入详解</a>,by forceinjection.</li>
 <li><a href="https://forceinjection.github.io/08_agentic_system/concepts/world-model-introduction.html">世界模型简介：智能体理解世界的内部引擎</a>,by forceinjection.</li>
+<li><a href="https://forceinjection.github.io/08_agentic_system/context/claude-code-context-compression.html">Claude Code 上下文压缩机制深度解析</a>,by forceinjection.</li>
+<li><a href="https://forceinjection.github.io/08_agentic_system/memory/research/theory/llm-agent-memory-survey.html">大模型 Agent 记忆系统：理论基础与交互机制</a>,by forceinjection.</li>
 </ol>
 ]]></content>
       <tags>
         <tag>笔记本</tag>
         <tag>机器学习</tag>
         <tag>人工智能</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>x64dbg使用方法</title>
+    <url>/2026/12/14/x64dbg%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95/</url>
+    <content><![CDATA[<p>x64dbg 是一款专为 Windows 平台设计的免费、开源、图形化动态调试器，主要用于在没有源代码的情况下，对 32 位和 64 位可执行文件进行逆向工程、恶意软件分析或软件调试。</p>
+<h1 id="核心定位"><a href="#核心定位" class="headerlink" title="核心定位"></a>核心定位</h1><p>x64dbg 的核心工作流程围绕运行时的动态分析展开：将目标程序加载到调试器中，在其执行过程中实时观察和控制程序的行为。它主要服务于开发者、网络安全人员、逆向工程师和恶意软件分析师，帮助他们理解复杂可执行文件的内部逻辑。</p>
+<h1 id="功能扩展"><a href="#功能扩展" class="headerlink" title="功能扩展"></a>功能扩展</h1><p>x64dbg 的插件和脚本系统是其强大扩展性的核心，能将一个基础的调试器打造成适应各种复杂场景的“瑞士军刀”。插件主要提供现成的、功能专一的高级能力；而脚本则用于实现个性化的自动化分析流程。</p>
+<h2 id="常用插件"><a href="#常用插件" class="headerlink" title="常用插件"></a>常用插件</h2><ul>
+<li>ScyllaHide。ScyllaHide 是进行恶意软件分析时最重要的插件，没有之一。它的作用是“透明地”隐藏调试器的存在，绕过目标程序各种检测手段，让你能正常调试</li>
+<li>xAnalyzer。xAnalyzer 是一个自动分析插件，它能为反汇编视图中的 API 调用自动添加参数注释。</li>
+</ul>
+<h2 id="常用脚本"><a href="#常用脚本" class="headerlink" title="常用脚本"></a>常用脚本</h2><p>x64dbg 内置了一套类汇编的脚本语言，让你能编写自动化脚本来控制调试器、修改内存和寄存器，从而完成重复性任务或实现复杂的分析逻辑。</p>
+<h1 id="使用方法"><a href="#使用方法" class="headerlink" title="使用方法"></a>使用方法</h1><p>请参考：</p>
+<ul>
+<li><a href="https://zhuanlan.zhihu.com/p/157299963">[原创]x64dbg入门之工具使用实战</a></li>
+<li><a href="https://www.cnblogs.com/LyShark/p/17531170.html">1.1 熟悉x64dbg调试器</a></li>
+<li><a href="https://juejin.cn/post/7135834512142893069">【二进制安全】x64dbg逆向扫雷及QT编写游戏辅助</a></li>
+</ul>
+<h1 id="参考链接"><a href="#参考链接" class="headerlink" title="参考链接"></a>参考链接</h1><ol>
+<li><a href="https://blog.csdn.net/bash7scripter/article/details/152598098">Windows逆向分析利器：x64dbg必备插件全解析</a>,by 白露未晞593.</li>
+<li><a href="https://zhuanlan.zhihu.com/p/682483207">x64dbg 插件</a>,by 马化云.</li>
+<li><a href="https://bbs.kanxue.com/thread-259662.htm">当前主流的 x64调试器x64dbg</a>,by Editor.</li>
+<li><a href="https://github.com/x64dbg/x64dbg/wiki/Plugins">x64dbg plugin</a>,by x64dbg.</li>
+</ol>
+]]></content>
+      <tags>
+        <tag>笔记本</tag>
+        <tag>计算机安全</tag>
       </tags>
   </entry>
 </search>

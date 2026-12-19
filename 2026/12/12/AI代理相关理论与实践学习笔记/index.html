@@ -28,7 +28,7 @@
 <meta property="og:description" content="大模型本身只会生成 token，真正能够端到端完成复杂任务的是围绕模型搭建起来的 Agent 系统：它需要有自己的认知回路、可靠的上下文与记忆管理、标准化的工具接口，以及稳定的运行基础设施。  上下文工程 (Context Engineering) 上下文窗口是 Agent 的「工作记忆」，也是成本与性能的最大变量。哪些东西应该装进去、哪些应该压缩或丢弃、如何和检索系统携手，就是上下文工程要回答">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-12-12T03:02:53.000Z">
-<meta property="article:modified_time" content="2026-12-13T09:26:51.647Z">
+<meta property="article:modified_time" content="2026-12-19T09:12:29.715Z">
 <meta property="article:author" content="Jack Huang">
 <meta property="article:tag" content="人工智能">
 <meta property="article:tag" content="机器学习">
@@ -155,7 +155,7 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B-Context-Engineering"><span class="nav-number">1.</span> <span class="nav-text">上下文工程 (Context Engineering)</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E8%AE%B0%E5%BF%86%E7%B3%BB%E7%BB%9F-Memory-Systems"><span class="nav-number">2.</span> <span class="nav-text">记忆系统 (Memory Systems)</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%B7%A5%E5%85%B7%E4%B8%8E%E4%BA%92%E6%93%8D%E4%BD%9C%E6%80%A7-Tools-MCP"><span class="nav-number">3.</span> <span class="nav-text">工具与互操作性 (Tools &amp; MCP)</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD-Agent-Infrastructure"><span class="nav-number">4.</span> <span class="nav-text">基础设施 (Agent Infrastructure)</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%8F%82%E8%80%83%E9%93%BE%E6%8E%A5"><span class="nav-number">5.</span> <span class="nav-text">参考链接</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B-Context-Engineering"><span class="nav-number">1.</span> <span class="nav-text">上下文工程 (Context Engineering)</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E8%AE%B0%E5%BF%86%E7%B3%BB%E7%BB%9F-Memory-Systems"><span class="nav-number">2.</span> <span class="nav-text">记忆系统 (Memory Systems)</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%B7%A5%E5%85%B7%E4%B8%8E%E4%BA%92%E6%93%8D%E4%BD%9C%E6%80%A7-Tools-MCP"><span class="nav-number">3.</span> <span class="nav-text">工具与互操作性 (Tools &amp; MCP)</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#MCP"><span class="nav-number">3.1.</span> <span class="nav-text">MCP</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Skill"><span class="nav-number">3.2.</span> <span class="nav-text">Skill</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD-Agent-Infrastructure"><span class="nav-number">4.</span> <span class="nav-text">基础设施 (Agent Infrastructure)</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%8F%82%E8%80%83%E9%93%BE%E6%8E%A5"><span class="nav-number">5.</span> <span class="nav-text">参考链接</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -237,7 +237,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-12-13 17:26:51" itemprop="dateModified" datetime="2026-12-13T17:26:51+08:00">2026-12-13</time>
+      <time title="修改时间：2026-12-19 17:12:29" itemprop="dateModified" datetime="2026-12-19T17:12:29+08:00">2026-12-19</time>
     </span>
 
   
@@ -292,7 +292,31 @@
 <h1 id="工具与互操作性-Tools-MCP"><a href="#工具与互操作性-Tools-MCP" class="headerlink" title="工具与互操作性 (Tools &amp; MCP)"></a>工具与互操作性 (Tools &amp; MCP)</h1><blockquote>
 <p>Agent 的能力边界很大程度上由它能调用哪些工具决定。以 MCP 为代表的跨平台协议、以 Claude Skills 为代表的工具封装规范，正在把分散的集成方式统一成可互操作的标准。</p>
 </blockquote>
-<h1 id="基础设施-Agent-Infrastructure"><a href="#基础设施-Agent-Infrastructure" class="headerlink" title="基础设施 (Agent Infrastructure)"></a>基础设施 (Agent Infrastructure)</h1><h1 id="参考链接"><a href="#参考链接" class="headerlink" title="参考链接"></a>参考链接</h1><ol>
+<h2 id="MCP"><a href="#MCP" class="headerlink" title="MCP"></a>MCP</h2><blockquote>
+<p>MCP 是一种开放协议，使系统能够以跨集成通用化的方式为 AI 模型提供上下文。</p>
+</blockquote>
+<p>请参考：</p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://forceinjection.github.io/08_agentic_system/mcp/docs/01_deep_dive_into_mcp_and_the_future_of_ai_tooling.html">深度解析 MCP 与 AI 工具化的未来</a></li>
+</ul>
+<h2 id="Skill"><a href="#Skill" class="headerlink" title="Skill"></a>Skill</h2><p>请参考：</p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://forceinjection.github.io/08_agentic_system/agent_skills/01_claude_skills_guide.html">给 Claude 写本“标准操作手册”：Agent Skills 实战与深度解析</a></li>
+<li><a target="_blank" rel="noopener" href="https://forceinjection.github.io/08_agentic_system/agent_skills/02_multi-role-agent-skill.html">一个人调度四个角色：多会话协作 Skill 的实测与边界</a></li>
+</ul>
+<h1 id="基础设施-Agent-Infrastructure"><a href="#基础设施-Agent-Infrastructure" class="headerlink" title="基础设施 (Agent Infrastructure)"></a>基础设施 (Agent Infrastructure)</h1><blockquote>
+<p>目前在学术界与工业界，已经形成了一个广泛的共识：要让模型成为能够自主解决复杂任务的工程化智能体（Agent），必须为其配备执行动作的工具、持久化的记忆以及安全隔离的运行边界。</p>
+</blockquote>
+<p>请参考：</p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://forceinjection.github.io/08_agentic_system/agent_infra/03_openharness-deep-dive.html">OpenHarness 深入浅出：解密开源智能体基础设施</a></li>
+<li><a target="_blank" rel="noopener" href="https://forceinjection.github.io/08_agentic_system/agent_infra/04_pi-agent-deep-dive.html">4 个工具、42 家供应商、11 万 star：Pi 的极简 harness，与 DeepSeek Harness、OpenHarness 的路线对比</a></li>
+<li><a target="_blank" rel="noopener" href="https://forceinjection.github.io/08_agentic_system/agent_infra/05_deepseek-harness-deep-dive.html">一切皆插件：DeepSeek Harness 是怎么把 Agent 装起来的</a></li>
+<li><a target="_blank" rel="noopener" href="https://forceinjection.github.io/08_agentic_system/agent_infra/08_agent-sandbox-design.html">Agent Sandbox 的演进与设计范式</a></li>
+<li><a target="_blank" rel="noopener" href="https://forceinjection.github.io/08_agentic_system/agent_infra/11_claude-code-sandbox.html">Claude Code Sandbox 安全隔离机制解析</a></li>
+<li><a target="_blank" rel="noopener" href="https://forceinjection.github.io/08_agentic_system/agent_infra/12_deepseek-tui-in-practice.html">DeepSeek-TUI 实战：榨干 DeepSeek V4 长上下文红利的命令行编程 Agent 实战指南</a></li>
+</ul>
+<h1 id="参考链接"><a href="#参考链接" class="headerlink" title="参考链接"></a>参考链接</h1><ol>
 <li><a target="_blank" rel="noopener" href="https://forceinjection.github.io/08_agentic_system/agent_design/deep-dives/01_react-agent.html">Cursor IDE ReAct Agent 技术架构深度分析</a>,by forceinjection.</li>
 <li><a target="_blank" rel="noopener" href="https://forceinjection.github.io/08_agentic_system/agent_design/deep-dives/06_open-code-review-deep-dive.html">确定性工程驯服不确定的 Agent：OpenCodeReview 三阶段架构深度解析</a>,by forceinjection.</li>
 <li><a target="_blank" rel="noopener" href="https://forceinjection.github.io/08_agentic_system/concepts/jev-seven-charts.html">Agent 的每一步，都需要大模型吗？七张图看懂刚爆火的决策模型 Jev</a>,by forceinjection.</li>
@@ -301,6 +325,7 @@
 <li><a target="_blank" rel="noopener" href="https://forceinjection.github.io/08_agentic_system/concepts/world-model-introduction.html">世界模型简介：智能体理解世界的内部引擎</a>,by forceinjection.</li>
 <li><a target="_blank" rel="noopener" href="https://forceinjection.github.io/08_agentic_system/context/claude-code-context-compression.html">Claude Code 上下文压缩机制深度解析</a>,by forceinjection.</li>
 <li><a target="_blank" rel="noopener" href="https://forceinjection.github.io/08_agentic_system/memory/research/theory/llm-agent-memory-survey.html">大模型 Agent 记忆系统：理论基础与交互机制</a>,by forceinjection.</li>
+<li><a target="_blank" rel="noopener" href="https://www.uml.org.cn/ai/202607104.asp?artid=27468">WorkBuddy实现逆向推测：六层架构、安全控制、SubAgent通信、上下文记忆管理的一些细节</a>,by 刘焕勇.</li>
 </ol>
 
     </div>

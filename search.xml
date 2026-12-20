@@ -25352,6 +25352,10 @@
 <li><a href="https://forceinjection.github.io/08_agentic_system/agent_infra/11_claude-code-sandbox.html">Claude Code Sandbox 安全隔离机制解析</a></li>
 <li><a href="https://forceinjection.github.io/08_agentic_system/agent_infra/12_deepseek-tui-in-practice.html">DeepSeek-TUI 实战：榨干 DeepSeek V4 长上下文红利的命令行编程 Agent 实战指南</a></li>
 </ul>
+<h1 id="学术前沿论文"><a href="#学术前沿论文" class="headerlink" title="学术前沿论文"></a>学术前沿论文</h1><p>请学习：</p>
+<ul>
+<li><a href="https://forceinjection.github.io/08_agentic_system/papers/agent-workflow-survey.html">A Survey on Agent Workflow – Status and Future - 速览</a></li>
+</ul>
 <h1 id="参考链接"><a href="#参考链接" class="headerlink" title="参考链接"></a>参考链接</h1><ol>
 <li><a href="https://forceinjection.github.io/08_agentic_system/agent_design/deep-dives/01_react-agent.html">Cursor IDE ReAct Agent 技术架构深度分析</a>,by forceinjection.</li>
 <li><a href="https://forceinjection.github.io/08_agentic_system/agent_design/deep-dives/06_open-code-review-deep-dive.html">确定性工程驯服不确定的 Agent：OpenCodeReview 三阶段架构深度解析</a>,by forceinjection.</li>
@@ -25392,6 +25396,35 @@
 <li><a href="https://zhuanlan.zhihu.com/p/682483207">x64dbg 插件</a>,by 马化云.</li>
 <li><a href="https://bbs.kanxue.com/thread-259662.htm">当前主流的 x64调试器x64dbg</a>,by Editor.</li>
 <li><a href="https://github.com/x64dbg/x64dbg/wiki/Plugins">x64dbg plugin</a>,by x64dbg.</li>
+</ol>
+]]></content>
+      <tags>
+        <tag>笔记本</tag>
+        <tag>计算机安全</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>REA工具使用方法</title>
+    <url>/2026/12/20/REA%E5%B7%A5%E5%85%B7%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95/</url>
+    <content><![CDATA[<p>最近开源项目REA比较火，研究一下。</p>
+<h1 id="什么是REA"><a href="#什么是REA" class="headerlink" title="什么是REA"></a>什么是REA</h1><p>2026年在 GitHub 爆火的开源工具，全称 Reverse Engineer Anything，可让 AI 自动执行逆向分析任务，包括 APK、IPA、Mach‑O、ELF、PE 等多类二进制文件，生成伪代码、调用关系等证据链，方法是通过 MCP 协议接入 Claude Code、Cursor 等 AI 编程助手，使 AI 能“读懂二进制”并重建功能逻辑。</p>
+<h1 id="运行环境"><a href="#运行环境" class="headerlink" title="运行环境"></a>运行环境</h1><ul>
+<li>nodejs 26.15.1</li>
+<li>Ghidra，用于Windows平台分析可执行文件</li>
+</ul>
+<h1 id="安装过程"><a href="#安装过程" class="headerlink" title="安装过程"></a>安装过程</h1><h2 id="联网安装"><a href="#联网安装" class="headerlink" title="联网安装"></a>联网安装</h2><p>在联网机器上运行如下命令：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line"># 全局安装</span><br><span class="line">npm install --global rea-agents --registry=https://registry.npmmirror.com</span><br><span class="line"></span><br><span class="line"># 验证命令</span><br><span class="line">rea --help</span><br><span class="line"></span><br><span class="line"># 全局安装后，运行以下命令将 REA 注册到你的 AI 代理</span><br><span class="line">rea setup</span><br><span class="line"></span><br><span class="line"># 打包rea到离线电脑</span><br><span class="line">npm pack -g rea-agents</span><br></pre></td></tr></table></figure>
+
+<h2 id="离线安装"><a href="#离线安装" class="headerlink" title="离线安装"></a>离线安装</h2><p>在离线机器上运行如下命令：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line"># 安装nodejs 26.15.1</span><br><span class="line"></span><br><span class="line"># 安装rea</span><br><span class="line">npm install --global --ignore-scripts --no-audit --no-fund ./rea-agents-7.2.0.tgz</span><br><span class="line"></span><br><span class="line"># 全局安装后，运行以下命令将 REA 注册到你的 AI 代理</span><br><span class="line">rea setup</span><br></pre></td></tr></table></figure>
+
+<h2 id="Ghidra安装"><a href="#Ghidra安装" class="headerlink" title="Ghidra安装"></a>Ghidra安装</h2><ol>
+<li>安装 64 位 JDK 25 或更新版本，其中需包含 Java 编译器。请选择与你的计算机架构匹配的安装包。</li>
+<li>在发布版本的 Assets 列表中下载 Ghidra 12.2，并解压 ghidra_…<em>PUBLIC</em>….zip 归档文件。请选择发布归档包，而不是“Source code”。</li>
+<li>找到解压后包含 ghidraRun 或 ghidraRun.bat 的文件夹，把该文件夹的完整路径填入 GHIDRA_INSTALL_DIR。</li>
+</ol>
+<h1 id="分析应用"><a href="#分析应用" class="headerlink" title="分析应用"></a>分析应用</h1><h1 id="参考链接"><a href="#参考链接" class="headerlink" title="参考链接"></a>参考链接</h1><ol>
+<li><a href="https://rea.tools/zh-CN/">rea</a>,by rea home.</li>
 </ol>
 ]]></content>
       <tags>
